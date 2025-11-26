@@ -1,0 +1,115 @@
+[
+  {
+    "id": "935dad09-9da8-462e-b376-ed51451a210d",
+    "name": "Los Pollos Hermanos",
+    "cuisines": ["MEXICAN", "AMERICAN", "FAST_FOOD"],
+    "foodTypes": ["NON_VEG"],
+    "keywords": [
+      "tacos",
+      "burrito",
+      "mexican grill",
+      "spicy chicken",
+      "fast food",
+      "tex-mex"
+    ],
+    "location": { "lat": "28.64797893618718", "lon": "77.0890526852929" },
+    "address": "WZ-26, Street No-19/22, Sant Garh, N.D-110018",
+    "isActive": true,
+    "createdAt": "2025-11-14T14:24:14.928Z"
+  },
+
+  {
+    "id": "67524387-7e19-49cc-a7a7-2db2160936fb",
+    "name": "Curry Leaf Express",
+    "cuisines": ["INDIAN", "STREET_FOOD"],
+    "foodTypes": ["VEG", "NON_VEG"],
+    "keywords": [
+      "curry",
+      "indian thali",
+      "north indian",
+      "masala",
+      "street food",
+      "paratha"
+    ],
+    "location": { "lat": "28.6399", "lon": "77.0766" },
+    "address": "12312412",
+    "isActive": true,
+    "createdAt": "2025-11-16T09:58:03.805Z"
+  },
+
+  {
+    "id": "90370afa-64e4-45b2-ba48-fd6fe0591909",
+    "name": "Spice Route Family Restaurant",
+    "cuisines": ["CHINESE", "THAI", "SEAFOOD"],
+    "foodTypes": ["NON_VEG", "VEG"],
+    "keywords": [
+      "noodles",
+      "fried rice",
+      "manchurian",
+      "asian fusion",
+      "soups",
+      "seafood"
+    ],
+    "location": { "lat": "28.6612", "lon": "77.1028" },
+    "address": "...",
+    "isActive": false,
+    "createdAt": "2025-11-16T09:39:09.725Z"
+  },
+
+  {
+    "id": "ae5c6638-30ca-4dfa-b379-f4d43d7bded2",
+    "name": "Fusion Bowl Cafe",
+    "cuisines": ["AMERICAN", "ITALIAN", "FAST_FOOD"],
+    "foodTypes": ["VEG", "NON_VEG"],
+    "keywords": [
+      "pasta",
+      "burgers",
+      "fries",
+      "fusion bowls",
+      "sandwiches",
+      "continental"
+    ],
+    "location": { "lat": "28.6559", "lon": "77.0673" },
+    "address": "...",
+    "isActive": false,
+    "createdAt": "2025-11-16T09:44:00.830Z"
+  },
+
+  {
+    "id": "00d9cb86-5331-4e96-a8b8-0eb051f6053b",
+    "name": "Tandoori Junction",
+    "cuisines": ["INDIAN", "NORTH_INDIAN", "TANDOOR", "STREET_FOOD"],
+    "foodTypes": ["NON_VEG", "VEG"],
+    "keywords": [
+      "tandoori chicken",
+      "kebab",
+      "naan",
+      "tikka",
+      "north indian",
+      "grill"
+    ],
+    "location": { "lat": "28.6711", "lon": "77.0802" },
+    "address": "....",
+    "isActive": false,
+    "createdAt": "2025-11-16T09:45:42.995Z"
+  },
+
+  {
+    "id": "3c37f154-9961-4d41-8b01-7e47eec7b026",
+    "name": "Urban Biryani House",
+    "cuisines": ["INDIAN", "MEDITERRANEAN"],
+    "foodTypes": ["NON_VEG", "VEG"],
+    "keywords": [
+      "biryani",
+      "dum biryani",
+      "hyderabadi biryani",
+      "indian rice",
+      "kebab",
+      "family dining"
+    ],
+    "location": { "lat": "28.6304", "lon": "77.1109" },
+    "address": "....",
+    "isActive": false,
+    "createdAt": "2025-11-16T09:41:27.562Z"
+  }
+]

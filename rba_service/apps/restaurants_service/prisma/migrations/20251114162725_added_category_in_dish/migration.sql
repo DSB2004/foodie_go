@@ -1,0 +1,5 @@
+-- CreateEnum
+CREATE TYPE "Category" AS ENUM ('BREAD', 'SALAD', 'CURRY', 'RICE', 'SHAKE', 'PIZZA', 'BURGER', 'STARTER', 'SNACKS', 'TANDOOR', 'KEBAB', 'SOUP', 'NORTH_INDIAN', 'SOUTH_INDIAN', 'BIRYANI', 'THALI', 'DAL', 'CHAAT', 'FRANKIE', 'ROLLS', 'MOMOS', 'ROTI', 'NAAN', 'PARATHA', 'BEVERAGES', 'CHAI', 'COFFEE', 'LASSI', 'DESSERT', 'MITHAI');
+
+-- AlterTable
+ALTER TABLE "Restaurant" ADD COLUMN     "category" "Category";

@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package restaurant;
+
+service RestaurantService {
+  rpc GetRestaurant(RestaurantRequest) returns (RestaurantResponse);
+  rpc GetPricing(PricingRequest) returns (PricingResponse);
+}
+
+message Restaurant {
+  string id = 1;
+  string name = 2;
+  optional string description = 3;
+  string phoneNo = 4;
+  optional string alternativePhoneNo = 5;
+  Address address = 6;
+}
+
+message Address {
+  string address = 1;
+  string city = 2;
+  string lat = 3;
+  string long = 4;
+  string postalCode = 5;
+  string state = 6;
+  string country = 7;
+}
+
+message RestaurantRequest {
+  string id = 1;
+}
+
+message RestaurantResponse {
+  optional Restaurant restaurant = 1;
+  string message = 2;
+}
+
+message Product {
+  string id = 1;
+}
+
+message ProductPricing {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string previewImg = 4;
+  string createdAt = 5;
+  string updatedAt = 6;
+  string restaurantId = 7;
+  double price = 8;
+  string category = 9;
+  string foodType = 10;
+  bool isAvailable = 11;
+}
+
+message PricingRequest {
+  repeated Product products = 1;
+}
+
+message PricingResponse {
+  string message = 1;
+  repeated ProductPricing productPricing = 2;
+}

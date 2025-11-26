@@ -1,0 +1,79 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+enum Status {
+  ACTIVE
+  INACTIVE
+  ASSIGNED
+}
+
+model Partner {
+  id        String   @id @default(uuid())
+  authId    String   @unique
+  phone     String   @unique
+  email     String   @unique
+  name      String
+
+  dob       String?
+  profileImage String?
+  
+  address   Address? @relation("partner_address")
+  vehicle   Vehicle? @relation("partner_vehicle")
+  status    Status    @default(INACTIVE)
+  orders    Order[]  @relation("partner_order")
+  isDisabled Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Address {
+  id        String  @id @default(uuid())
+  partnerId String  @unique
+  partner   Partner @relation("partner_address", fields: [partnerId], references: [id])
+  postalCode Int
+  address   String
+  city      String
+  state     String
+  country   String @default("India")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+
+model Vehicle {
+  id        String  @id @default(uuid())
+  partnerId String  @unique
+  partner   Partner @relation("partner_vehicle", fields: [partnerId], references: [id])
+  vehicleType   String
+  vehicleNumber String
+  vehicleImage  String?
+  description   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model Order {
+  id                 String             @id @default(uuid())
+  requestId            String             @unique
+  partnerId          String?
+  partner             Partner?          @relation("partner_order", fields: [partnerId], references: [id], onDelete: Cascade)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}

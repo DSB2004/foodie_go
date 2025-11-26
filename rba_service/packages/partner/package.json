@@ -1,0 +1,20 @@
+{
+  "name": "@rba_service/partner",
+  "module": "index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest",
+    "tsup": "^8.5.0",
+    "@rba_service/types": "workspace:*"
+  },
+  "scripts": {
+    "package:build": "tsup src/index.ts --format esm,cjs --dts",
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "clean": "rm -rf dist .turbo node_modules"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

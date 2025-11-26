@@ -1,0 +1,103 @@
+syntax = "proto3";
+
+package location;
+
+service LocationService {
+  rpc GetPartners (GetPartnersRequest) returns (GetPartnersResponse);
+  rpc GetPath(GetPathRequest) returns (GetPathResponse);
+}
+
+message PartnerDetail{
+  string partnerId=1;
+  string lat=2;
+  string lon=3;
+  float distance=4;
+}
+
+
+message GetPartnersRequest {
+  string restaurantId=1;
+  int32 radius=2;
+}
+
+message GetPartnersResponse {
+  string message = 1;
+  repeated PartnerDetail partners=2;
+}
+
+
+message Coordinate {
+  string lat = 1;
+  string lon = 2;
+}
+message GetPathRequest{
+    repeated Coordinate coords = 1; 
+}
+
+message GetPathResponse{
+  optional OpenRouteServiceResponse path=1;
+  string message=2;
+}
+
+message Step {
+  double distance = 1;
+  double duration = 2;
+  int32 type = 3;
+  string instruction = 4;
+  string name = 5;
+  repeated int32 way_points = 6;
+}
+
+message Segment {
+  double distance = 1;
+  double duration = 2;
+  repeated Step steps = 3;
+}
+
+message Summary {
+  double distance = 1;
+  double duration = 2;
+}
+
+
+message Route {
+  Summary summary = 1;
+  repeated Segment segments = 2;
+  repeated double bbox = 3; // [minLon, minLat, maxLon, maxLat]
+  string geometry = 4;
+  repeated int32 way_points = 5;
+}
+
+
+message Query {
+  repeated Coordinates coordinates = 1;
+  string profile = 2;
+  string profileName = 3;
+  string format = 4;
+}
+
+message Coordinates {
+  double lon = 1;
+  double lat = 2;
+}
+
+message Engine {
+  string version = 1;
+  string build_date = 2;
+  string graph_date = 3;
+  string osm_date = 4;
+}
+
+message Metadata {
+  string attribution = 1;
+  string service = 2;
+  int64 timestamp = 3;
+  Query query = 4;
+  Engine engine = 5;
+}
+
+message OpenRouteServiceResponse {
+  repeated double bbox = 1;
+  repeated Route routes = 2;
+  Metadata metadata = 3;
+}

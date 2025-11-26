@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package user;
+
+
+service UserService {
+  rpc GetUser (UserRequest) returns (UserResponse);
+}
+
+
+message Address{
+  string label=1;     
+  string lat=2;      
+  string lon=3;        
+  optional string landmark=4;  
+  string postalCode=5;
+  string address=6;
+  string city=7;      
+  string state=8;      
+  string country=9; 
+}
+message AlternativePhone{
+  string phone=1;
+}
+
+message User{
+  string id=1;
+  string name=2;
+  string phone=3;
+  optional string profileImg=4;
+  Address address=5;
+  repeated AlternativePhone altPhone=6;
+
+}
+
+message UserRequest {
+  string id=1;
+  string addressId=2;
+}
+
+
+message UserResponse {
+  User user=1;
+  string message=2;
+}

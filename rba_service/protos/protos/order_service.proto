@@ -1,0 +1,85 @@
+syntax = "proto3";
+
+package order;
+
+
+service OrderService{
+    rpc GetOrderDetail(OrderRequest) returns (OrderResponse);
+    rpc GetOrderStatus(OrderRequest) returns (OrderStatusResponse);
+    rpc GetOrderVerification(OrderRequest) returns (OrderVerificationResponse);
+    rpc VerifyByUser(OrderVerifyRequest) returns (OrderVerifyResponse);
+    rpc VerifyByRestaurant(OrderVerifyRequest) returns (OrderVerifyResponse);
+}
+
+
+message OrderRequest{
+    string orderId=1;
+}
+
+
+message OrderStatusResponse{
+    string orderId=1;
+    string status=2;
+}
+
+message OrderVerificationResponse{
+    OrderVerification verification=1;
+    string message=2;
+}
+
+message OrderProduct{
+    string productId=1;
+    int32 quantity=2;
+}
+
+message OrderVerification{
+    string restaurantOtp=1;
+    string userOtp=2;
+    bool verifiedByRestaurant=3;
+    bool verifiedByUser=4;
+}
+
+message OrderExtraInfo{
+    bool addCutlery=1;
+    string note=2;
+    string spiceLevel=3;
+    string allergies=4;
+    string dietPreferences=5;
+    string saucePreferences=6;
+    string extraToppings=7;
+    string removeIngredients=8;
+    bool contactlessDelivery=9;
+    string deliveryInstructions=10;
+    bool ecoFriendlyPackaging=11;
+    bool separatePackaging=12;
+    string occasionNote=13;
+}
+message Order{
+    string id=1;
+    string status=2;
+    string userId=3;
+    string requestId=4;
+    optional string partnerId=5;
+    optional string paymentId=6;
+    repeated OrderProduct products=7;
+    OrderVerification orderVerification=8;    
+    OrderExtraInfo orderExtraInfo=9;
+    string restaurantId=10;
+    string createdAt=11;
+    string addressId=12;
+}
+
+message OrderResponse{
+    string message=1;
+    Order  order=2;
+}
+
+message OrderVerifyRequest{
+    string orderId=1;
+    string otp=2;
+}
+
+message OrderVerifyResponse{
+    string message=1;
+    bool status=2;
+}

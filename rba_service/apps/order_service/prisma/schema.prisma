@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+ enum SpiceLevel {
+  MILD 
+  MEDIUM 
+  HOT 
+  EXTRA_HOT 
+}
+
+enum OrderStatus {
+  CREATED 
+  ACCEPTED_BY_RESTAURANT 
+  CANCELLED_BY_RESTAURANT
+  ORDER_READY
+  USER_CANCELLED 
+  DRIVER_CANCELLED
+  ORDER_PICKED 
+  ORDER_VERIFIED 
+  ORDER_DELIVERED
+  ORDER_FINISHED
+}
+
+model OrderExtraInfo{
+  id         String   @id @default(cuid())
+  addCutlery Boolean @default(false)
+  orderId     String   @unique
+  note  String
+  spiceLevel SpiceLevel
+  allergies  String
+  dietPreferences String
+  saucePreferences String
+  extraToppings String
+  removeIngredients String
+  contactlessDelivery Boolean @default(false)
+  deliveryInstructions String
+  ecoFriendlyPackaging Boolean @default(false)
+  separatePackaging Boolean @default(false)
+  occasionNote String
+  order Order @relation("order-extra",references: [id],fields: [orderId])
+    createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}
+
+
+model OrderVerification {
+  id                    String   @id @default(cuid())
+  restaurantOtp         String
+  userOtp               String
+  verifiedByRestaurant  Boolean  @default(false)
+  verifiedByUser        Boolean  @default(false)
+  orderId     String   @unique
+  order Order @relation("order-verification",references: [id],fields: [orderId])
+    createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+}
+
+
+model OrderProduct{
+  id                    String   @id @default(cuid())
+  productId   String 
+  quantity    Int
+  orderId     String  
+  order Order @relation("order-product",references: [id],fields: [orderId],onDelete: Cascade)
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@unique([productId,orderId])
+}
+
+model Order {
+  id                 String               @id @default(cuid())
+  status             OrderStatus          @default(CREATED)
+  userId             String
+  requestId          String               @unique
+  restaurantId       String
+  partnerId          String?
+  paymentId          String?
+  addressId          String?
+  extraInfo        OrderExtraInfo? @relation("order-extra")
+  verificationInfo OrderVerification? @relation("order-verification")
+  
+  products         OrderProduct[]  @relation("order-product")
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+}

@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package worker;
+
+
+service WorkerService {
+  rpc SendMail (EmailRequest) returns (WorkerResponse);
+  rpc UploadImage (ImageRequest) returns (WorkerResponse);
+}
+
+message FileMetaData{
+  string relatedId=1;
+  string type=2;
+}
+
+message EmailRequest {
+  string subject=1;
+  string email = 2;
+  string content=3;
+  string text=4;
+}
+
+message ImageRequest {
+  FileMetaData metadata = 1;
+  bytes file = 2;
+}
+
+message WorkerResponse {
+  bool success = 1;
+  string message=2;
+}
+

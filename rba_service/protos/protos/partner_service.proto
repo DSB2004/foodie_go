@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package partner;
+
+
+
+service PartnerService{
+    rpc VerifyPartner (PartnerVerificationRequest) returns (StatusResponse);
+    rpc GetPartner(PartnerRequest) returns (PartnerResponse);
+}
+
+
+message PartnerRequest{
+  string id=1;
+}
+message PartnerVerificationRequest{
+  bytes license = 1;
+  bytes governmentId = 2;
+  string partnerId = 3;
+}
+
+
+message StatusResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+
+message PartnerVehicle{
+  string vehicleType=1;
+  string vehicleNumber=2;
+  optional string vehicleImage=3;
+  string description=4;
+}
+message Partner{
+  string id=1;
+  string phone=2;
+  string name=3;
+  string dob=4;
+  optional string profileImage=5; 
+  PartnerVehicle vehicle=6;
+}
+
+message PartnerResponse{
+  optional Partner partner=1;
+  string message=2;
+}

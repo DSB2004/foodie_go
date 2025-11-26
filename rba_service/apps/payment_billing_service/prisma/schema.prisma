@@ -1,0 +1,114 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum DiscountType{
+  PERCENTAGE
+  FLAT
+}
+
+
+enum ForType{
+  USER
+  RESTAURANT
+}
+
+enum Status{
+  INITIATED
+  PENDING
+  AUTHORIZED 
+  CAPTURED 
+  VERIFIED
+  SUCCESSFUL
+  FAILED 
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod{
+  COD
+  UPI
+}
+
+
+model Promocode{
+  id                 String             @id @default(cuid())
+  forId              String
+  forType            ForType                 
+  code               String            
+  label              String
+  singleUse          Boolean            @default(false)
+  usage              Int                @default(0)
+  totalLimit         Int?                
+
+  isActive           Boolean            @default(true)
+
+  discountType       DiscountType   
+  discountValue      Float     
+  minOrderValue      Float                @default(0)    
+  maxDiscount        Float                @default(0)
+
+
+  startDate          DateTime           @default(now())
+  endDate            DateTime?
+  
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}
+
+enum VerificationMode{
+  MANUAL
+  AUTOMATIC
+}
+
+model Payment {
+  id                 String             @id @default(cuid())
+  requestId          String             @unique           
+  promoCodeId        String?            
+  restaurantId       String
+  userId             String
+  refundId           String?            
+  verified           Boolean            @default(false)
+  razorPayOrderId    String?
+  paymentMethod      PaymentMethod      @default(COD)
+  amount             Float              @default(0.0)
+  tax                Float              @default(0.0)
+  platformFee        Float              @default(5.0)
+  partnerFee         Float              @default(30.0)
+  tip                Float              @default(0.0)
+  total              Float              @default(0.0)
+
+
+  webhookContent     Json?
+  errorMessage       String?
+  
+
+  status             Status             @default(INITIATED)
+  verificationMode   VerificationMode   @default(AUTOMATIC)
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}
+
+model ManualVerification{
+  id                 String             @id @default(cuid())
+  amount             Float              @default(0.0)
+  partnerId          String             
+  requestId          String          
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([partnerId,requestId])
+}

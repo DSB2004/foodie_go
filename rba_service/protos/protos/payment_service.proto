@@ -1,0 +1,203 @@
+syntax = "proto3";
+
+package payment;
+
+service PaymentService {
+    rpc GetPaymentByRequestId (RequestId) returns (PaymentResponse);
+    rpc GetPaymentByOrderId (OrderId) returns (PaymentResponse);
+    rpc CreatePaymentOrder (RequestId) returns (PaymentOrderResponse);
+    rpc GetBillingInfo(BillingRequest) returns (BillingResponse);
+    rpc ManualVerification(ManualVerificationRequest) returns (ManualVerificationResponse);
+
+
+    rpc GetPromocodes (PromocodeGetRequest) returns (PromocodeResponse);
+    rpc CreatePromocode(PromocodeCreateDetails) returns (StatusResponse);
+    rpc UpdatePromocode(PromocodeUpdateDetails) returns (StatusResponse);
+    rpc DeletePromocode(PromocodeDeleteDetails) returns (StatusResponse);
+}
+
+message RequestId {
+  string requestId = 1;
+}
+
+message PromocodeGetRequest {
+  string restaurantId = 1;
+  optional string userId = 2;
+}
+
+
+message OrderId {
+  string orderId = 1;
+}
+
+enum OrderCreationStatus {
+  PENDING = 0;      
+  SUCCESSFUL = 1;  
+  FAILED=2;                                        
+}
+
+
+message Promocode {
+  string id = 1;
+
+  string forId = 2;
+  string forType=3;
+
+  string code = 4;
+  bool singleUse= 5;
+  int32 usage = 6;
+  string label = 7;
+
+  string discountType=8;  
+  float discountValue=9;     
+  float minOrderValue=10; 
+  float maxDiscount=11;
+
+  string startDate=12;      
+  optional string endDate=13;  
+
+
+  bool isActive=14;
+  optional int32 totalLimit=15;
+
+  string createdAt=16;
+  string updatedAt=17;
+
+}
+
+enum Status {
+  STATUS_INITIATED = 0;
+  STATUS_PENDING = 1;
+  STATUS_AUTHORIZED = 2;
+  STATUS_CAPTURED = 3;
+  STATUS_VERIFIED = 4;
+  STATUS_SUCCESSFUL = 5;
+  STATUS_FAILED = 6;
+  STATUS_CANCELLED = 7;
+  STATUS_REFUNDED = 8;
+}
+
+
+message Payment {
+  string id = 1;
+  string requestId = 2;
+  optional string orderId = 3;
+  optional string paymentOrderId = 4;
+  optional string transactionId = 5;
+  optional string promoCodeId = 6;
+  string restaurantId = 7;
+  string userId = 8;
+  optional string refundId = 9;
+  bool verified = 10;
+  string paymentMethod = 11;
+  float amount = 12;
+  float tax = 13;
+  float platformFee = 14;
+  float partnerFee = 15;
+  float tip = 16;
+  float total = 17;
+  optional string webhookContent = 18;
+  optional string errorMessage = 19;
+  string status = 20;
+  string createdAt = 21; 
+  string updatedAt = 22;
+  
+}
+
+
+message PaymentResponse {
+  optional Payment payment = 1;
+  string message = 2;
+}
+
+message PromocodeResponse{
+  repeated Promocode  promocode = 1;
+  string message= 2;
+}
+
+message PromocodeCreateDetails {
+  string forId = 1;
+  string code = 2;
+  bool singleUse= 3;
+  string label = 4;
+  string discountType = 5; 
+  int32 discountValue = 6;     
+  int32 minOrderValue = 7;  
+  int32 maxDiscount = 8;  
+  string forType = 9;    
+  optional int32 totalLimit=10;
+  string startDate=11;
+  optional string endDate=12;
+  bool isActive=13;
+}
+message PromocodeUpdateDetails {
+  string forId = 1;
+  string code = 2;
+  bool singleUse= 3;
+  string label = 4;
+  string discountType = 5; 
+  int32 discountValue = 6;     
+  int32 minOrderValue = 7;  
+  int32 maxDiscount = 8;  
+  string forType = 9;  
+  string id=10;            
+}
+
+message PromocodeDeleteDetails {
+  string id = 1;
+}
+
+message StatusResponse{
+  bool status=1;
+  string message=2;
+}
+
+message PaymentOrderResponse{
+  string message=1;
+  OrderCreationStatus status=2;
+  optional string paymentOrderId=3;
+}
+
+message Product{
+  string productId=1;
+  int32 quantity=2;
+}
+
+message BillingRequest{
+  repeated Product products=1;
+ optional string promocodeId=2;
+  string userId=3;
+  string restaurantId=4;
+  float tip=5;
+  string addressId=6;
+}
+
+message Bill{
+  float amount =1;            
+  float tax =2;               
+  float platformFee=3;       
+  float partnerFee=4;       
+  float tip=5;           
+  float total=6;  
+}
+message BillingResponse{
+  optional Bill bill=1;
+  string message=2;
+}
+
+message ManualVerificationOrder{
+  string requestId=1;
+}
+
+
+
+message ManualVerificationRequest{
+  string partnerId=1;
+  string requestId=2;
+  float amountPaid=3;
+}
+
+message ManualVerificationResponse{
+  string message=1;
+  optional ManualVerificationOrder details=2;
+}

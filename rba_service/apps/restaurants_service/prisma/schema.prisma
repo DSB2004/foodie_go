@@ -1,0 +1,195 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model RestaurantUser{
+  id     String  @id @default(uuid())
+  userId String @unique // references to clerk userId
+  restaurantId String // references to clerk orgId
+  name  String 
+  email String @unique
+  restaurant   Restaurant @relation("RestaurantUsers",fields: [restaurantId], references: [orgId], onDelete: Cascade)
+  role String 
+  isSuspended   Boolean @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+
+enum Cuisine {
+  ITALIAN
+  CHINESE
+  INDIAN
+  MEXICAN
+  JAPANESE
+  THAI
+  AMERICAN
+  FRENCH
+  MEDITERRANEAN
+  KOREAN
+  VIETNAMESE
+  SPANISH
+  GREEK
+  TURKISH
+  BRAZILIAN
+  ARGENTINIAN
+  CARIBBEAN
+  LEBANESE
+  ETHIOPIAN
+  RUSSIAN
+  GERMAN
+  PERSIAN
+  SUSHI
+  FAST_FOOD
+  SEAFOOD
+  DESSERTS
+  STREET_FOOD
+  VEGETARIAN
+  VEGAN
+  NORTH_INDIAN     
+  SOUTH_INDIAN  
+  TANDOOR  
+}
+
+enum FoodType {
+  VEG
+  NON_VEG
+  VEGAN
+  JAIN
+  EGG
+  HALAL
+  KETO
+  GLUTEN_FREE
+}
+model Restaurant {
+  id                 String      @id @default(uuid())
+  orgId              String      @unique
+  slug               String
+  name               String
+  description        String?
+  dishes             Dish[]      @relation("RestaurantDishes")
+  cuisines           Cuisine[]   @default([])
+  foodTypes          FoodType[]  @default([])
+  address            Address?    @relation("RestaurantAddress")
+  phoneNo            String?
+  website            String?
+  alternativePhoneNo String?
+  previewImg         String?
+  isActive           Boolean     @default(false)
+  isDisabled         Boolean     @default(false)
+  orders             Order[]     @relation("partner_restaurant")
+  users              RestaurantUser[] @relation("RestaurantUsers")
+  keywords           String[]    @default([])
+  BankName           String?
+  IFSC_code          String?
+  account_number     String?
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+}
+model Address {
+  id           String     @id @default(uuid())
+  restaurantId String     @unique
+  restaurant   Restaurant @relation("RestaurantAddress", fields: [restaurantId], references: [id])
+  postalCode   String
+  address      String
+  city         String
+  state        String
+  lat          String
+  long         String
+  country      String @default("India")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+enum Category {
+  BREAD
+  SALAD
+  CURRY
+  RICE
+  SHAKE
+  PIZZA
+  BURGER
+
+  STARTER
+  SNACKS
+  TANDOOR
+  KEBAB
+  SOUP
+
+  NORTH_INDIAN
+  SOUTH_INDIAN
+  BIRYANI
+  THALI
+  DAL
+
+  CHAAT
+  FRANKIE
+  ROLLS
+  MOMOS
+
+  ROTI
+  NAAN
+  PARATHA
+
+  BEVERAGES
+  CHAI
+  COFFEE
+  LASSI
+
+  DESSERT
+  MITHAI
+}
+
+
+model Dish {
+  id           String     @id @default(uuid())
+  restaurant   Restaurant @relation("RestaurantDishes", fields: [restaurantId], references: [id], onDelete: Cascade)
+  restaurantId String
+
+  name        String
+  description String?
+  
+  price       Float
+  category    Category
+  foodType    FoodType
+  isAvailable Boolean      @default(true)
+  previewImg  String 
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OrderProduct{
+  id                 String             @id @default(uuid())
+  orderId            String             
+  order              Order              @relation("order_product",fields: [orderId],references: [id])
+  productId          String
+  quantity           Int
+
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@unique([orderId,productId])
+}
+
+
+model Order {
+  id                 String             @id @default(uuid())
+  requestId           String             @unique
+  restaurantId       String
+  products           OrderProduct[]     @relation("order_product")
+  restaurant         Restaurant         @relation("partner_restaurant", fields: [restaurantId], references: [id], onDelete: Cascade)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+}

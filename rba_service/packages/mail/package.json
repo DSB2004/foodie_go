@@ -1,0 +1,22 @@
+{
+  "name": "@rba_service/mail",
+  "module": "index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "scripts": {
+    "package:build": "tsup src/index.ts --format esm,cjs --dts",
+    "build": "tsc -p tsconfig.json",
+    "clean": "rm -rf dist .turbo node_modules"
+  },
+  "peerDependencies": {
+    "tsup": "^8.5.0",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@rba_service/protos": "workspace:*"
+  }
+}

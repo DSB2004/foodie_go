@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package gateway;
+
+service GatewayService{
+    rpc UpdateFCMToken(UpdateTokenRequest) returns (UpdateTokenResponse);
+}
+
+
+message UpdateTokenRequest{
+    string userId=1;
+    string fcmToken=2;
+}
+
+message UpdateTokenResponse{
+    string message=1;
+    bool status=2;
+}

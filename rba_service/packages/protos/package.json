@@ -1,0 +1,25 @@
+{
+  "name": "@rba_service/protos",
+  "module": "index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "private": true,
+  "scripts": {
+    "package:build": "tsup src/index.ts --format esm,cjs --dts",
+    "build": "tsup src/index.ts --format esm,cjs --dts",
+    "clean": "rm -rf dist .turbo node_modules",
+    "proto:gen": "mkdir -p src/generated && bun x protoc --ts_proto_out=src/generated --ts_proto_opt=outputServices=grpc-js,esModuleInterop=true  --proto_path=../../protos/protos   ../../protos/protos/*.proto"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "tsup": "^8.5.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.13.4",
+    "dotenv": "^17.2.1",
+    "ts-proto": "^2.7.7"
+  }
+}
